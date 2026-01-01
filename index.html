@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fajrush - Linktree</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c2461, #1e3799, #4a69bd);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Efek partikel */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Container utama */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #f6b93b;
+            margin-bottom: 20px;
+            box-shadow: 0 0 25px rgba(246, 185, 59, 0.7);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-badge {
+            position: absolute;
+            bottom: 25px;
+            right: 10px;
+            background: #f6b93b;
+            color: #0c2461;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            border: 2px solid #0c2461;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #f6b93b;
+            text-shadow: 0 0 10px rgba(246, 185, 59, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        /* Teks berjalan */
+        .marquee-container {
+            background: linear-gradient(90deg, #182C61, #4a69bd);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 2px solid #f6b93b;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .marquee-label {
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: #f6b93b;
+            color: #0c2461;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+
+        .marquee {
+            font-size: 1.2rem;
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            color: #f6b93b;
+            padding: 5px;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 20s linear infinite;
+            text-shadow: 0 0 5px rgba(246, 185, 59, 0.7);
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* Link container */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 18px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border-color: #f6b93b;
+        }
+
+        .link-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.7s;
+        }
+
+        .link-item:hover::before {
+            left: 100%;
+        }
+
+        .link-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+
+        .link-text {
+            flex-grow: 1;
+        }
+
+        .link-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .link-url {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            word-break: break-all;
+        }
+
+        .link-arrow {
+            font-size: 1.5rem;
+            opacity: 0.7;
+        }
+
+        /* Teks menarik di bawah link */
+        .interesting-text {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .interesting-title {
+            font-size: 1.8rem;
+            color: #f6b93b;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(246, 185, 59, 0.5);
+        }
+
+        .interesting-content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .highlight {
+            color: #f6b93b;
+            font-weight: bold;
+        }
+
+        /* Email section */
+        .email-container {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            border-radius: 20px;
+            margin-top: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .email-container:hover {
+            transform: translateY(-5px);
+            border-color: #f6b93b;
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .email-icon {
+            font-size: 2.5rem;
+            color: #f6b93b;
+            margin-bottom: 15px;
+        }
+
+        .email-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #f6b93b;
+        }
+
+        .email-address {
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 20px;
+            border-radius: 10px;
+            display: inline-block;
+            word-break: break-all;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .email-address:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #f6b93b;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            opacity: 0.8;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+        }
+
+        .telegram-note {
+            background: rgba(246, 185, 59, 0.2);
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(246, 185, 59, 0.3);
+        }
+
+        /* Modal untuk upload foto */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #0c2461, #1e3799);
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            border: 2px solid #f6b93b;
+            box-shadow: 0 0 30px rgba(246, 185, 59, 0.5);
+        }
+
+        .modal-title {
+            color: #f6b93b;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #4a69bd;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .modal-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn-primary {
+            background: #f6b93b;
+            color: #0c2461;
+        }
+
+        .modal-btn-primary:hover {
+            background: #ffd166;
+            transform: scale(1.05);
+        }
+
+        .modal-btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid #4a69bd;
+        }
+
+        .modal-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Status indicator */
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        .status-online {
+            background-color: #4CAF50;
+            box-shadow: 0 0 10px #4CAF50;
+        }
+
+        .status-offline {
+            background-color: #f44336;
+        }
+
+        /* Notifikasi */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            border-left: 5px solid #f6b93b;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Bot QR Code */
+        .qr-container {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .qr-code {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .profile-img {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .marquee {
+                font-size: 1rem;
+            }
+            
+            .link-item {
+                padding: 15px;
+            }
+            
+            .interesting-title {
+                font-size: 1.5rem;
+            }
+            
+            .interesting-content {
+                font-size: 1rem;
+            }
+            
+            .notification {
+                left: 20px;
+                right: 20px;
+                transform: translateY(-150%);
+            }
+            
+            .notification.show {
+                transform: translateY(0);
+            }
+            
+            .qr-code {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Efek partikel background -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Notifikasi -->
+    <div class="notification" id="notification">
+        <i class="fas fa-info-circle"></i>
+        <span id="notification-text"></span>
+    </div>
+    
+    <!-- Modal untuk upload foto -->
+    <div class="modal" id="photoModal">
+        <div class="modal-content">
+            <div class="modal-title">🤖 Kontrol via Telegram Bot</div>
+            <p style="margin-bottom: 20px; text-align: center;">Gunakan bot Telegram berikut untuk mengubah konten website:</p>
+            
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div style="font-size: 1.5rem; color: #f6b93b; margin-bottom: 10px;">
+                    <i class="fab fa-telegram"></i> @fajrushganteng_bot
+                </div>
+                <div style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 15px;">
+                    Status: <span id="botStatus"><span class="status-indicator status-online"></span>Online</span>
+                </div>
+                
+                <!-- QR Code untuk Telegram Bot -->
+                <div class="qr-container">
+                    <p style="margin-bottom: 10px; font-size: 0.9rem;">Scan QR Code untuk buka bot:</p>
+                    <div class="qr-code" id="qrCode">
+                        <canvas id="qrCanvas"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                <p style="margin-bottom: 10px; color: #f6b93b;"><strong>📋 Perintah yang tersedia:</strong></p>
+                <div style="font-size: 0.9rem; line-height: 1.6;">
+                    <p><code>/start</code> - Memulai bot</p>
+                    <p><code>/login admin123</code> - Login sebagai admin</p>
+                    <p><code>/ubahpesan [teks]</code> - Ubah teks berjalan</p>
+                    <p><code>/ubahfoto [url]</code> - Ubah foto profil</p>
+                    <p><code>/ubahteks [teks]</code> - Ubah teks menarik</p>
+                    <p><code>/gantipassword [baru]</code> - Ganti password</p>
+                    <p><code>/status</code> - Cek status website</p>
+                    <p><code>/help</code> - Bantuan lengkap</p>
+                </div>
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-secondary" onclick="closeModal()">Tutup</button>
+                <button class="modal-btn modal-btn-primary" onclick="openTelegram()">Buka Telegram</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Header dengan profil -->
+        <div class="header">
+            <div class="profile-container">
+                <img src="https://i.pravatar.cc/150?img=32" alt="Profile Fajrush" class="profile-img" id="profileImage">
+                <div class="profile-badge" onclick="openModal()" title="Kontrol via Telegram Bot">
+                    <i class="fas fa-robot"></i>
+                </div>
+            </div>
+            <h1>Fajrush</h1>
+            <p class="subtitle">Content Creator & Developer</p>
+            <div style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">
+                <span class="status-indicator status-online"></span>
+                <span id="updateStatus">Kontrol via Telegram: @fajrushganteng_bot</span>
+            </div>
+        </div>
+        
+        <!-- Teks berjalan -->
+        <div class="marquee-container">
+            <div class="marquee-label">PESAN</div>
+            <div class="marquee">
+                <div class="marquee-text" id="marqueeText">
+                    SELAMAT DATANG DI WEBSITE FAJRUSH, SELAMAT TAHUN BARU 2026 DAN SELAMAT HARI RAYA NATAL 2025
+                </div>
+            </div>
+        </div>
+        
+        <!-- Container untuk link -->
+        <div class="links-container">
+            <!-- Instagram link -->
+            <a href="https://www.instagram.com/fajrush33" target="_blank" class="link-item">
+                <div class="link-icon" style="color: #E1306C;">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <div class="link-text">
+                    <div class="link-title">Instagram</div>
+                    <div class="link-url">instagram.com/fajrush33</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </a>
+            
+            <!-- Sociabuzz link -->
+            <a href="https://sociabuzz.com/fajrush/tribe" target="_blank" class="link-item">
+                <div class="link-icon" style="color: #FF6B6B;">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="link-text">
+                    <div class="link-title">Social Buzz</div>
+                    <div class="link-url">sociabuzz.com/fajrush/tribe</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </a>
+        </div>
+        
+        <!-- Teks menarik di bawah link -->
+        <div class="interesting-text">
+            <div class="interesting-title">✨ FAJRUSH COMMUNITY ✨</div>
+            <div class="interesting-content" id="interestingText">
+                <p>Bergabunglah dengan komunitas kreatif terbaik! Dapatkan <span class="highlight">akses eksklusif</span> ke konten premium, tutorial coding, dan kolaborasi menarik.</p>
+                <p style="margin-top: 15px;">🎁 <span class="highlight">BONUS</span>: Setiap member baru mendapatkan free template website premium!</p>
+                <p style="margin-top: 15px;">🔥 Follow dan subscribe untuk update konten terbaru setiap hari!</p>
+            </div>
+        </div>
+        
+        <!-- Email section dengan link langsung ke aplikasi email -->
+        <a href="mailto:fajrushbusiness.id@gmail.com?subject=Hubungi%20Fajrush&body=Halo%20Fajrush,%20saya%20ingin%20berbicara%20tentang:" class="email-container">
+            <div class="email-icon">
+                <i class="fas fa-envelope"></i>
+            </div>
+            <div class="email-title">Email Bisnis</div>
+            <div class="email-address">fajrushbusiness.id@gmail.com</div>
+            <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.8;">Klik untuk langsung menghubungi via email</p>
+        </a>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2025-2026 Fajrush. All rights reserved.</p>
+            <div class="telegram-note">
+                <i class="fab fa-telegram"></i> <strong>Kontrol website via Telegram Bot:</strong> @fajrushganteng_bot<br>
+                <small>Gunakan perintah /login admin123 untuk mulai mengubah konten</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    
+    <script>
+        // Konfigurasi Bot Telegram
+        const TELEGRAM_BOT_TOKEN = '8322973156:AAFSN9p1l6pv_U63GK4oRGP8S3iAO13NVJo';
+        const TELEGRAM_BOT_USERNAME = '@fajrushganteng_bot';
+        const TELEGRAM_API_URL = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}`;
+        const ADMIN_PASSWORD = 'admin123'; // Password default
+        
+        // Variabel global
+        let isAdmin = false;
+        let lastUpdateId = 0;
+        let checkInterval;
+        
+        // Membuat efek partikel
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size
+                const size = Math.random() * 10 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                
+                // Random animation delay and duration
+                const delay = Math.random() * 10;
+                const duration = Math.random() * 10 + 15;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification(message, duration = 3000) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, duration);
+        }
+        
+        // Buat QR Code untuk Telegram Bot
+        function generateQRCode() {
+            const telegramUrl = `https://t.me/${TELEGRAM_BOT_USERNAME.replace('@', '')}`;
+            const canvas = document.getElementById('qrCanvas');
+            
+            QRCode.toCanvas(canvas, telegramUrl, {
+                width: 130,
+                height: 130,
+                margin: 1,
+                color: {
+                    dark: '#0c2461',
+                    light: '#ffffff'
+                }
+            }, function(error) {
+                if (error) {
+                    console.error('Error generating QR code:', error);
+                    document.getElementById('qrCode').innerHTML = 
+                        `<a href="${telegramUrl}" target="_blank" style="color: #f6b93b; text-decoration: none;">
+                            <i class="fab fa-telegram" style="font-size: 3rem;"></i><br>
+                            Klik untuk buka bot
+                        </a>`;
+                }
+            });
+        }
+        
+        // Modal functions
+        function openModal() {
+            document.getElementById('photoModal').style.display = 'flex';
+            checkBotStatus();
+            generateQRCode();
+        }
+        
+        function closeModal() {
+            document.getElementById('photoModal').style.display = 'none';
+        }
+        
+        function openTelegram() {
+            window.open(`https://t.me/${TELEGRAM_BOT_USERNAME.replace('@', '')}`, '_blank');
+        }
+        
+        // Cek status bot Telegram
+        async function checkBotStatus() {
+            try {
+                const response = await fetch(`${TELEGRAM_API_URL}/getMe`);
+                const data = await response.json();
+                
+                const botStatus = document.getElementById('botStatus');
+                if (data.ok) {
+                    botStatus.innerHTML = '<span class="status-indicator status-online"></span>Online - ' + TELEGRAM_BOT_USERNAME;
+                } else {
+                    botStatus.innerHTML = '<span class="status-indicator status-offline"></span>Offline';
+                }
+            } catch (error) {
+                console.error('Error checking bot status:', error);
+                document.getElementById('botStatus').innerHTML = '<span class="status-indicator status-offline"></span>Error connecting';
+            }
+        }
+        
+        // Simpan data ke localStorage
+        function saveToLocalStorage(key, value) {
+            localStorage.setItem(key, value);
+        }
+        
+        // Ambil data dari localStorage
+        function getFromLocalStorage(key, defaultValue) {
+            const value = localStorage.getItem(key);
+            return value !== null ? value : defaultValue;
+        }
+        
+        // Load data dari localStorage saat halaman dimuat
+        function loadSavedData() {
+            // Load teks berjalan
+            const savedMarqueeText = getFromLocalStorage('marquee_text', 'SELAMAT DATANG DI WEBSITE FAJRUSH, SELAMAT TAHUN BARU 2026 DAN SELAMAT HARI RAYA NATAL 2025');
+            document.getElementById('marqueeText').textContent = savedMarqueeText;
+            
+            // Load foto profil
+            const savedProfileImage = getFromLocalStorage('profile_image', 'https://i.pravatar.cc/150?img=32');
+            document.getElementById('profileImage').src = savedProfileImage;
+            
+            // Load teks menarik
+            const savedInterestingText = getFromLocalStorage('interesting_text', 
+                '<p>Bergabunglah dengan komunitas kreatif terbaik! Dapatkan <span class="highlight">akses eksklusif</span> ke konten premium, tutorial coding, dan kolaborasi menarik.</p>' +
+                '<p style="margin-top: 15px;">🎁 <span class="highlight">BONUS</span>: Setiap member baru mendapatkan free template website premium!</p>' +
+                '<p style="margin-top: 15px;">🔥 Follow dan subscribe untuk update konten terbaru setiap hari!</p>'
+            );
+            document.getElementById('interestingText').innerHTML = savedInterestingText;
+            
+            // Load status admin
+            isAdmin = getFromLocalStorage('is_admin', 'false') === 'true';
+            const adminPassword = getFromLocalStorage('admin_password', ADMIN_PASSWORD);
+            
+            // Update password jika ada di localStorage
+            if (adminPassword !== ADMIN_PASSWORD) {
+                ADMIN_PASSWORD = adminPassword;
+            }
+        }
+        
+        // Fungsi untuk mengubah teks berjalan
+        function changeMarqueeText(newText) {
+            saveToLocalStorage('marquee_text', newText);
+            document.getElementById('marqueeText').textContent = newText;
+            showNotification('Teks berjalan berhasil diubah!');
+            
+            // Log aktivitas
+            logActivity('Mengubah teks berjalan: ' + newText.substring(0, 50) + '...');
+        }
+        
+        // Fungsi untuk mengubah foto profil
+        function changeProfileImage(imageUrl) {
+            // Validasi URL
+            if (!imageUrl.match(/\.(jpeg|jpg|gif|png|webp)$/i)) {
+                showNotification('URL gambar tidak valid! Harus berakhiran .jpg, .png, .gif, atau .webp');
+                return false;
+            }
+            
+            saveToLocalStorage('profile_image', imageUrl);
+            document.getElementById('profileImage').src = imageUrl;
+            showNotification('Foto profil berhasil diubah!');
+            
+            // Log aktivitas
+            logActivity('Mengubah foto profil: ' + imageUrl);
+            return true;
+        }
+        
+        // Fungsi untuk mengubah teks menarik
+        function changeInterestingText(newText) {
+            saveToLocalStorage('interesting_text', newText);
+            document.getElementById('interestingText').innerHTML = newText;
+            showNotification('Teks menarik berhasil diubah!');
+            
+            // Log aktivitas
+            logActivity('Mengubah teks menarik: ' + newText.substring(0, 50) + '...');
+        }
+        
+        // Fungsi untuk log aktivitas
+        function logActivity(activity) {
+            const logs = JSON.parse(getFromLocalStorage('activity_logs', '[]'));
+            const timestamp = new Date().toLocaleString('id-ID');
+            logs.unshift({ timestamp, activity });
+            
+            // Simpan maksimal 50 log terakhir
+            if (logs.length > 50) logs.pop();
+            
+            saveToLocalStorage('activity_logs', JSON.stringify(logs));
+        }
+        
+        // Fungsi untuk memproses perintah dari Telegram
+        async function processTelegramCommand(message) {
+            const chatId = message.chat.id;
+            const text = message.text || '';
+            const command = text.split(' ')[0];
+            const args = text.split(' ').slice(1);
+            
+            let response = '';
+            
+            switch(command) {
+                case '/start':
+                    response = '🤖 *Bot Kontrol Website Fajrush*\n\n' +
+                              'Halo! Saya adalah bot untuk mengontrol website Fajrush Linktree.\n\n' +
+                              '🔑 *Login terlebih dahulu:*\n' +
+                              '`/login admin123`\n\n' +
+                              '📋 *Perintah yang tersedia:*\n' +
+                              '• `/ubahpesan [teks]` - Ubah teks berjalan\n' +
+                              '• `/ubahfoto [url]` - Ubah foto profil\n' +
+                              '• `/ubahteks [teks]` - Ubah teks menarik\n' +
+                              '• `/gantipassword [baru]` - Ganti password\n' +
+                              '• `/status` - Cek status website\n' +
+                              '• `/logs` - Lihat log aktivitas\n' +
+                              '• `/help` - Bantuan lengkap\n\n' +
+                              '🌐 *Website:* https://fajrush-linktree.netlify.app';
+                    break;
+                    
+                case '/login':
+                    if (args.length < 1) {
+                        response = 'Format: `/login [password]`\n\nContoh: `/login admin123`';
+                    } else if (args[0] === ADMIN_PASSWORD) {
+                        isAdmin = true;
+                        saveToLocalStorage('is_admin', 'true');
+                        response = '✅ *Login berhasil!*\n\nSekarang Anda dapat mengubah konten website.\n\nGunakan perintah:\n• `/ubahpesan [teks]`\n• `/ubahfoto [url]`\n• `/ubahteks [teks]`';
+                    } else {
+                        response = '❌ *Password salah!*\n\nPassword default: `admin123`';
+                    }
+                    break;
+                    
+                case '/ubahpesan':
+                    if (!isAdmin) {
+                        response = '❌ *Anda harus login terlebih dahulu!*\n\nGunakan: `/login [password]`';
+                    } else if (args.length < 1) {
+                        response = 'Format: `/ubahpesan [teks baru]`\n\nContoh: `/ubahpesan Selamat datang di website saya!`';
+                    } else {
+                        const newText = args.join(' ');
+                        changeMarqueeText(newText);
+                        response = '✅ *Teks berjalan berhasil diubah!*\n\nTeks baru: ' + newText;
+                    }
+                    break;
+                    
+                case '/ubahfoto':
+                    if (!isAdmin) {
+                        response = '❌ *Anda harus login terlebih dahulu!*\n\nGunakan: `/login [password]`';
+                    } else if (args.length < 1) {
+                        response = 'Format: `/ubahfoto [url gambar]`\n\nContoh: `/ubahfoto https://example.com/foto.jpg`\n\n⚠️ *Format yang didukung:* .jpg, .png, .gif, .webp';
+                    } else {
+                        const imageUrl = args[0];
+                        if (changeProfileImage(imageUrl)) {
+                            response = '✅ *Foto profil berhasil diubah!*\n\nFoto baru: ' + imageUrl;
+                        } else {
+                            response = '❌ *URL gambar tidak valid!*\n\nFormat harus: .jpg, .png, .gif, atau .webp';
+                        }
+                    }
+                    break;
+                    
+                case '/ubahteks':
+                    if (!isAdmin) {
+                        response = '❌ *Anda harus login terlebih dahulu!*\n\nGunakan: `/login [password]`';
+                    } else if (args.length < 1) {
+                        response = 'Format: `/ubahteks [teks baru]`\n\nContoh: `/ubahteks Teks menarik baru untuk website`\n\n💡 *Tips:* Bisa pakai HTML sederhana seperti `<strong>teks tebal</strong>`';
+                    } else {
+                        const newText = args.join(' ');
+                        changeInterestingText(newText);
+                        response = '✅ *Teks menarik berhasil diubah!*';
+                    }
+                    break;
+                    
+                case '/gantipassword':
+                    if (!isAdmin) {
+                        response = '❌ *Anda harus login terlebih dahulu!*';
+                    } else if (args.length < 1) {
+                        response = 'Format: `/gantipassword [password baru]`\n\nContoh: `/gantipassword passwordBaru123`';
+                    } else {
+                        const newPassword = args[0];
+                        saveToLocalStorage('admin_password', newPassword);
+                        ADMIN_PASSWORD = newPassword;
+                        response = '✅ *Password berhasil diganti!*\n\nPassword baru: `' + newPassword + '`\n\n⚠️ *Simpan password ini dengan aman!*';
+                    }
+                    break;
+                    
+                case '/status':
+                    const savedMarqueeText = getFromLocalStorage('marquee_text', '');
+                    const savedProfileImage = getFromLocalStorage('profile_image', '');
+                    
+                    response = '📊 *Status Website Fajrush*\n\n' +
+                              '• *Bot:* ' + TELEGRAM_BOT_USERNAME + '\n' +
+                              '• *Login status:* ' + (isAdmin ? '✅ Admin' : '❌ Not logged in') + '\n' +
+                              '• *Teks berjalan:* ' + (savedMarqueeText.substring(0, 30) + (savedMarqueeText.length > 30 ? '...' : '')) + '\n' +
+                              '• *Foto profil:* ' + (savedProfileImage.substring(0, 30) + (savedProfileImage.length > 30 ? '...' : '')) + '\n' +
+                              '• *Update terakhir:* ' + new Date().toLocaleString('id-ID') + '\n\n' +
+                              '🌐 *Website:* https://fajrush-linktree.netlify.app';
+                    break;
+                    
+                case '/logs':
+                    if (!isAdmin) {
+                        response = '❌ *Hanya admin yang bisa melihat logs!*';
+                    } else {
+                        const logs = JSON.parse(getFromLocalStorage('activity_logs', '[]'));
+                        if (logs.length === 0) {
+                            response = '📝 *Log Aktivitas*\n\nBelum ada aktivitas.';
+                        } else {
+                            response = '📝 *Log Aktivitas (10 terakhir)*\n\n';
+                            const recentLogs = logs.slice(0, 10);
+                            recentLogs.forEach((log, index) => {
+                                response += `${index + 1}. *${log.timestamp}*\n   ${log.activity}\n\n`;
+                            });
+                        }
+                    }
+                    break;
+                    
+                case '/help':
+                    response = '🆘 *Bantuan Bot Fajrush Linktree*\n\n' +
+                              '🤖 *Bot:* ' + TELEGRAM_BOT_USERNAME + '\n\n' +
+                              '🔑 *Login:*\n' +
+                              '`/login [password]` - Login sebagai admin\n\n' +
+                              '📝 *Perintah Admin:*\n' +
+                              '• `/ubahpesan [teks]` - Ubah teks berjalan\n' +
+                              '• `/ubahfoto [url]` - Ubah foto profil\n' +
+                              '• `/ubahteks [teks]` - Ubah teks menarik\n' +
+                              '• `/gantipassword [baru]` - Ganti password\n\n' +
+                              '📊 *Info:*\n' +
+                              '• `/status` - Cek status website\n' +
+                              '• `/logs` - Lihat log aktivitas (admin only)\n' +
+                              '• `/help` - Bantuan ini\n\n' +
+                              '🔒 *Keamanan:* Hanya admin yang dapat mengubah konten.\n' +
+                              'Password default: `admin123`\n\n' +
+                              '🌐 *Website:* https://fajrush-linktree.netlify.app';
+                    break;
+                    
+                default:
+                    response = '❌ *Perintah tidak dikenali!*\n\nKetik `/help` untuk melihat daftar perintah.';
+            }
+            
+            // Kirim respon ke Telegram
+            await sendTelegramMessage(chatId, response);
+        }
+        
+        // Kirim pesan ke Telegram
+        async function sendTelegramMessage(chatId, text) {
+            try {
+                const response = await fetch(`${TELEGRAM_API_URL}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: chatId,
+                        text: text,
+                        parse_mode: 'Markdown'
+                    })
+                });
+                
+                return await response.json();
+            } catch (error) {
+                console.error('Error sending Telegram message:', error);
+            }
+        }
+        
+        // Ambil update dari Telegram
+        async function getTelegramUpdates() {
+            try {
+                const response = await fetch(`${TELEGRAM_API_URL}/getUpdates?offset=${lastUpdateId + 1}&timeout=10`);
+                const data = await response.json();
+                
+                if (data.ok && data.result.length > 0) {
+                    for (const update of data.result) {
+                        lastUpdateId = update.update_id;
+                        
+                        if (update.message) {
+                            console.log('Menerima pesan dari Telegram:', update.message);
+                            await processTelegramCommand(update.message);
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error('Error getting Telegram updates:', error);
+            }
+        }
+        
+        // Mulai polling untuk update dari Telegram
+        function startTelegramPolling() {
+            // Cek update setiap 3 detik
+            checkInterval = setInterval(getTelegramUpdates, 3000);
+        }
+        
+        // Setup Webhook (alternatif untuk production)
+        async function setupWebhook() {
+            try {
+                const webhookUrl = window.location.origin + '/webhook';
+                const response = await fetch(`${TELEGRAM_API_URL}/setWebhook?url=${encodeURIComponent(webhookUrl)}`);
+                const data = await response.json();
+                
+                if (data.ok && data.result) {
+                    console.log('Webhook berhasil diatur:', webhookUrl);
+                    showNotification('Webhook Telegram berhasil diatur!');
+                }
+            } catch (error) {
+                console.error('Error setting up webhook:', error);
+            }
+        }
+        
+        // Inisialisasi saat halaman dimuat
+        window.onload = async function() {
+            createParticles();
+            loadSavedData();
+            await checkBotStatus();
+            
+            // Untuk development, gunakan polling
+            // Untuk production, sebaiknya gunakan webhook
+            startTelegramPolling();
+            
+            // Coba setup webhook (jika di environment yang mendukung)
+            if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+                setupWebhook();
+            }
+            
+            console.log('==============================================');
+            console.log('🤖 SISTEM TELEGRAM BOT BERJALAN');
+            console.log('Bot Token:', TELEGRAM_BOT_TOKEN);
+            console.log('Bot Username:', TELEGRAM_BOT_USERNAME);
+            console.log('Password admin default:', ADMIN_PASSWORD);
+            console.log('Bot URL: https://t.me/' + TELEGRAM_BOT_USERNAME.replace('@', ''));
+            console.log('==============================================');
+            
+            // Tampilkan notifikasi welcome
+            setTimeout(() => {
+                showNotification('Bot Telegram @fajrushganteng_bot siap digunakan!');
+            }, 1000);
+        };
+        
+        // Cleanup saat halaman ditutup
+        window.onbeforeunload = function() {
+            if (checkInterval) {
+                clearInterval(checkInterval);
+            }
+        };
+        
+        // Tutup modal saat klik di luar
+        window.onclick = function(event) {
+            const modal = document.getElementById('photoModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        };
+        
+        // Demo panel untuk testing (hanya di localhost)
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            document.addEventListener('DOMContentLoaded', function() {
+                const demoPanel = document.createElement('div');
+                demoPanel.style.cssText = `
+                    position: fixed;
+                    bottom: 10px;
+                    left: 10px;
+                    background: rgba(0,0,0,0.95);
+                    color: #f6b93b;
+                    padding: 15px;
+                    border-radius: 10px;
+                    border: 2px solid #f6b93b;
+                    z-index: 1000;
+                    max-width: 350px;
+                    font-size: 0.9rem;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+                `;
+                
+                demoPanel.innerHTML = `
+                    <strong>🧪 Panel Testing Telegram Bot</strong>
+                    <p style="margin: 10px 0 15px 0; font-size: 0.8rem; color: #4a69bd;">Simulasi perintah Telegram:</p>
+                    
+                    <div style="margin-bottom: 10px;">
+                        <input type="text" id="demoCommand" placeholder="/ubahpesan Halo dari bot!" style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #4a69bd; background: rgba(255,255,255,0.1); color: white; font-size: 0.9rem;">
+                    </div>
+                    
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+                        <button onclick="demoSendCommand()" style="padding: 8px 12px; background: #f6b93b; color: #0c2461; border: none; border-radius: 5px; cursor: pointer; flex: 1; font-weight: bold;">Kirim Perintah</button>
+                        <button onclick="demoLogin()" style="padding: 8px 12px; background: #4a69bd; color: white; border: none; border-radius: 5px; cursor: pointer;">Login</button>
+                    </div>
+                    
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button onclick="demoChangePhoto()" style="padding: 8px 12px; background: #ff6b6b; color: white; border: none; border-radius: 5px; cursor: pointer; flex: 1;">Ganti Foto</button>
+                        <button onclick="demoChangeText()" style="padding: 8px 12px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; flex: 1;">Ganti Teks</button>
+                    </div>
+                    
+                    <div style="margin-top: 10px; font-size: 0.7rem; opacity: 0.7; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 8px;">
+                        <div>🤖 Bot: ${TELEGRAM_BOT_USERNAME}</div>
+                        <div>🔑 Password: admin123</div>
+                    </div>
+                `;
+                
+                document.body.appendChild(demoPanel);
+            });
+            
+            window.demoSendCommand = function() {
+                const commandInput = document.getElementById('demoCommand');
+                const command = commandInput.value.trim();
+                
+                if (command) {
+                    // Simulasikan pesan dari Telegram
+                    const fakeMessage = {
+                        chat: { id: 123456789 },
+                        text: command
+                    };
+                    
+                    processTelegramCommand(fakeMessage).then(() => {
+                        showNotification('Perintah dikirim: ' + command);
+                        commandInput.value = '';
+                    });
+                }
+            };
+            
+            window.demoLogin = function() {
+                document.getElementById('demoCommand').value = '/login admin123';
+                demoSendCommand();
+            };
+            
+            window.demoChangePhoto = function() {
+                const randomImg = Math.floor(Math.random() * 70);
+                document.getElementById('demoCommand').value = `/ubahfoto https://i.pravatar.cc/150?img=${randomImg}`;
+                demoSendCommand();
+            };
+            
+            window.demoChangeText = function() {
+                const texts = [
+                    'Selamat datang di website Fajrush!',
+                    'Tahun Baru 2026 penuh berkah!',
+                    'Mari bergabung dengan komunitas kreatif!',
+                    'Update konten menarik setiap hari!',
+                    'Website dikontrol via Telegram Bot!'
+                ];
+                const randomText = texts[Math.floor(Math.random() * texts.length)];
+                document.getElementById('demoCommand').value = `/ubahpesan ${randomText}`;
+                demoSendCommand();
+            };
+        }
+    </script>
+</body>
+</html>
